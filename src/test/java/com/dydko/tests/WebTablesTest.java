@@ -4,9 +4,7 @@ import com.dydko.models.Employee;
 import com.dydko.pages.WebTablesPage;
 import org.junit.jupiter.api.Test;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.Predicate;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -204,6 +202,150 @@ public class WebTablesTest {
                         "Cierra Vega",
                         "Alden Cantrell",
                         "Kierra Gentry"
+                );
+    }
+
+    @Test
+    void shouldGroupEmployeesByDepartment() {
+        page.open();
+        Map<String, List<Employee>> employeesByDepartment =
+                page.employeeTable()
+                        .groupByDepartment();
+        assertThat(employeesByDepartment)
+                .containsKeys(
+                        "Insurance",
+                        "Compliance",
+                        "Legal"
+                );
+    }
+
+    @Test
+    void shouldGroupEmployeesAndFindInsuranceEmployees() {
+        page.open();
+        Map<String, List<Employee>> employeesByDepartment =
+                page.employeeTable()
+                        .groupByDepartment();
+        List<Employee> insuranceEmployees =
+                employeesByDepartment
+                        .get("Insurance");
+        assertThat(insuranceEmployees)
+                .isNotEmpty()
+                .allMatch(employee ->
+                        employee.getDepartment()
+                                .equals("Insurance"));
+    }
+
+    @Test
+    void shouldGroupEmployeesByDepartmentUsingFunction() {
+        page.open();
+        Map<String, List<Employee>> employeesByDepartment =
+                page.employeeTable()
+                        .groupBy(Employee::getDepartment);
+        assertThat(employeesByDepartment)
+                .containsKeys(
+                        "Insurance",
+                        "Compliance",
+                        "Legal"
+                );
+    }
+
+    @Test
+    void shouldPartitionEmployeesByAge() {
+        page.open();
+
+        Map<Boolean, List<Employee>> employees =
+                page.employeeTable()
+                        .partitionByAge(30);
+
+        assertThat(employees.get(true))
+                .isNotEmpty()
+                .allMatch(employee ->
+                        employee.getAge() > 30);
+
+        assertThat(employees.get(false))
+                .isNotEmpty()
+                .allMatch(employee ->
+                        employee.getAge() <= 30);
+    }
+
+    @Test
+    void shouldGetEmployeeNamesByDepartment() {
+        page.open();
+        Map<String, List<String>> namesByDepartment =
+                page.employeeTable()
+                        .getNamesByDepartment();
+        assertThat(namesByDepartment)
+                .containsEntry(
+                        "Insurance",
+                        List.of("Cierra Vega")
+                );
+    }
+
+    @Test
+    void shouldCalculateAgeStatistics() {
+        page.open();
+        IntSummaryStatistics statistics =
+                page.employeeTable()
+                        .getAgeStatistics();
+        assertThat(statistics.getCount())
+                .isEqualTo(3);
+        assertThat(statistics.getMin())
+                .isEqualTo(29);
+        assertThat(statistics.getMax())
+                .isEqualTo(45);
+        assertThat(statistics.getSum())
+                .isEqualTo(113);
+        assertThat(statistics.getAverage())
+                .isEqualTo(113.0 / 3);
+    }
+
+    @Test
+    void shouldCalculateAverageAge() {
+        page.open();
+        double averageAge =
+                page.employeeTable()
+                        .getAverageAge();
+        assertThat(averageAge)
+                .isEqualTo(113.0 / 3);
+    }
+
+    @Test
+    void shouldCalculateSalaryStatistics() {
+        page.open();
+        assertThat(page.employeeTable().getHighestSalary())
+                .isEqualTo(12000);
+        assertThat(page.employeeTable().getLowestSalary())
+                .isEqualTo(2000);
+        assertThat(page.employeeTable().getAverageSalary())
+                .isEqualTo(8000);
+    }
+
+    @Test
+    void shouldCalculateTotalSalaryForEmployeesAbove5000() {
+        page.open();
+        int totalSalary =
+                page.employeeTable()
+                        .getTotalSalaryForEmployeesAbove(5000);
+        assertThat(totalSalary)
+                .isEqualTo(22000);
+    }
+
+    @Test
+    void shouldFlattenEmployeeNames() {
+        page.open();
+
+        List<String> names =
+                page.employeeTable()
+                        .getFirstNamesAndLastNames();
+
+        assertThat(names)
+                .containsExactly(
+                        "Cierra",
+                        "Vega",
+                        "Alden",
+                        "Cantrell",
+                        "Kierra",
+                        "Gentry"
                 );
     }
 }

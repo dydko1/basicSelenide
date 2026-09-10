@@ -3,10 +3,7 @@ package com.dydko.pages.components;
 import com.codeborne.selenide.SelenideElement;
 import com.dydko.models.Employee;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -90,6 +87,122 @@ public class EmployeeTableComponent extends TableComponent {
                                 Employee::getDepartment
                         )
                 );
+    }
+
+    public <R> Map<R, List<Employee>> groupBy(Function<Employee, R> classifier) {
+        return getRows()
+                .stream()
+                .collect(Collectors.groupingBy(classifier));
+    }
+
+    public Map<String, Long> countEmployeesByDepartment() {
+        return getRows()
+                .stream()
+                .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()));
+    }
+
+    public Map<String, Employee> getEmployeesByEmail() {
+        return getRows()
+                .stream()
+                .collect(Collectors.toMap(Employee::getEmail, Function.identity()));
+    }
+
+    public Map<Boolean, List<Employee>> partitionByAge(int age) {
+        return getRows()
+                .stream()
+                .collect(Collectors.partitioningBy(employee -> employee.getAge() > age));
+    }
+
+    public Map<String, List<String>> getNamesByDepartment() {
+        return getRows()
+                .stream()
+                .collect(
+                        Collectors.groupingBy(
+                                Employee::getDepartment,
+                                Collectors.mapping(
+                                        employee -> employee.getFirstName()
+                                                + " "
+                                                + employee.getLastName(),
+                                        Collectors.toList()
+                                )
+                        )
+                );
+    }
+
+    public String getEmployeeNames() {
+        return getRows()
+                .stream()
+                .map(employee ->
+                        employee.getFirstName()
+                                + " "
+                                + employee.getLastName()
+                )
+                .collect(Collectors.joining(", "));
+    }
+
+    public IntSummaryStatistics getAgeStatistics() {
+        return getRows()
+                .stream()
+                .collect(
+                        Collectors.summarizingInt(
+                                Employee::getAge
+                        )
+                );
+    }
+
+    public double getAverageAge() {
+        return getRows()
+                .stream()
+                .collect(Collectors.averagingInt(Employee::getAge));
+    }
+
+    public int getTotalSalary() {
+        return getRows()
+                .stream().mapToInt(Employee::getSalary).sum();
+    }
+
+    public int getHighestSalary() {
+        return getRows()
+                .stream()
+                .mapToInt(Employee::getSalary)
+                .max()
+                .orElseThrow();
+    }
+
+    public int getLowestSalary() {
+        return getRows()
+                .stream()
+                .mapToInt(Employee::getSalary)
+                .min()
+                .orElseThrow();
+    }
+
+    public double getAverageSalary() {
+        return getRows()
+                .stream()
+                .mapToInt(Employee::getSalary)
+                .average()
+                .orElseThrow();
+    }
+
+    public int getTotalSalaryForEmployeesAbove(int salary) {
+        return getRows()
+                .stream()
+                .filter(employee -> employee.getSalary() > salary)
+                .mapToInt(Employee::getSalary)
+                .sum();
+    }
+
+    public List<String> getFirstNamesAndLastNames() {
+        return getRows()
+                .stream()
+                .flatMap(employee ->
+                        java.util.stream.Stream.of(
+                                employee.getFirstName(),
+                                employee.getLastName()
+                        )
+                )
+                .toList();
     }
 
     private Employee extractRow(SelenideElement row) {

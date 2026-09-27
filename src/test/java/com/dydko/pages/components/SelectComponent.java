@@ -1,10 +1,12 @@
 package com.dydko.pages.components;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 
 public class SelectComponent extends BaseComponent {
 
-    protected SelectComponent(SelenideElement root) {
+
+    public SelectComponent(SelenideElement root) {
         super(root);
     }
 
@@ -13,18 +15,16 @@ public class SelectComponent extends BaseComponent {
         return this;
     }
 
-    public String selectedValue() {
-        return root.getSelectedOption().getText();
-    }
-
-    public SelectComponent selectByValue(String value){
+    public SelectComponent selectByValue(String value) {
         root.selectOptionByValue(value);
         return this;
     }
 
+    public String selectedOption() {
+        return root.getSelectedOption().getText();
+    }
+
     public void shouldHaveValue(String expected) {
-        root.shouldHave(
-                com.codeborne.selenide.Condition.value(expected)
-        );
+        root.shouldHave(Condition.value(expected));
     }
 }

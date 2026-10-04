@@ -1,0 +1,14 @@
+{
+  "customers": {
+    "customer": [
+      {
+        "id": 10,
+        "name": "Jan",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  "orders": {
+    "count": 5
+  }
+}

@@ -14,9 +14,9 @@
         <selenide.version>7.13.0</selenide.version>
         <junit-jupiter.version>5.13.3</junit-jupiter.version>
         <assertj-core.version>3.27.7</assertj-core.version>
-        <lombok.version>1.18.48</lombok.version>
         <jsonpath.version>2.9.0</jsonpath.version>
         <jackson.version>2.20.0</jackson.version>
+        <lombok.version>1.18.48</lombok.version>
         <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.5.4</maven-surefire-plugin.version>
     </properties>

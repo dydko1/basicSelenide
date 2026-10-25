@@ -1,4 +1,4 @@
-package com.dydko.jsondelete;
+package com.dydko.jsonpathsolutionandjsondelete.sol1;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.jayway.jsonpath.DocumentContext;
@@ -8,7 +8,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-public class JsonDeleteExample {
+public class JsonDeleteExampleOld {
     public static void main(String[] args) throws IOException {
         DocumentContext body = JsonPath.parse(getFilePath());
 
@@ -18,9 +18,10 @@ public class JsonDeleteExample {
         //body.delete("$.user.skills[?(@.ccc == '333')]");
 
 
+        body.put("$","/customers/test/customer/5/nip","dd");
 // Usuwamy wybrane pola
-        pathTables()
-                .forEach(body::delete);
+//        pathTables()
+//                .forEach(b->body.delete(b));
 
         System.out.println("--------------------");
 

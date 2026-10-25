@@ -1,0 +1,28 @@
+{
+  "name": "Mirek",
+  "address": {
+    "city": "Krakow",
+    "street": "Dluga",
+    "zipCode": "30-001"
+  },
+  "phone": "123456789",
+  "user": {
+    "name": "Adam",
+    "email": "adam@example.com",
+    "age": 30,
+    "skills": [
+      {
+        "aaa": "111",
+        "bbb": "222"
+      },
+      {
+        "ccc": "333",
+        "ddd": "444"
+      },
+      "Java",
+      "Selenium",
+      "REST Assured"
+    ]
+  },
+  "active": true
+}

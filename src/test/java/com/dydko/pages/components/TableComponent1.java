@@ -72,6 +72,16 @@ public class TableComponent1 extends BaseComponent1 {
                 .boxed()
                 .collect(Collectors.toMap(
                         headers::get, cells::get,
-                        (f, s) -> f, LinkedHashMap::new));
+                        (first, second) -> {
+                            throw new IllegalStateException(
+                                    "Duplicate table header: " + first
+                            );
+                        }, LinkedHashMap::new));
+    }
+
+    public List<Map<String, String>> getRowsAsMaps() {
+        return IntStream.range(0, root.$$("tbody tr").size())
+                .mapToObj(this::getRowAsMap)
+                .toList();
     }
 }

@@ -11,7 +11,7 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <selenide.version>7.13.0</selenide.version>
+        <selenide.version>7.19.2</selenide.version>
         <junit-jupiter.version>5.13.3</junit-jupiter.version>
         <assertj-core.version>3.27.7</assertj-core.version>
         <lombok.version>1.18.48</lombok.version>
